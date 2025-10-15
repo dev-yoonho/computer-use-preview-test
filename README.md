@@ -9,74 +9,31 @@ This section will guide you through setting up and running the Computer Use Prev
 **Clone the Repository**
 
 ```bash
-git clone https://github.com/google/computer-use-preview.git
-cd computer-use-preview
+git clone https://github.com/google/computer-use-preview-test.git
+cd computer-use-preview-test
 ```
 
 **Set up Python Virtual Environment and Install Dependencies**
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
+```powershell
+python -m venv .venv
+.venv/Scripts/activate
 pip install -r requirements.txt
 ```
 
 **Install Playwright and Browser Dependencies**
 
-```bash
+```powershell
 # Install system dependencies required by Playwright for Chrome
-playwright install-deps chrome
-
-# Install the Chrome browser for Playwright
-playwright install chrome
+playwright install 
+playwright install --force chrome
 ```
 
 ### 2. Configuration
-You can get started using either the Gemini Developer API or Vertex AI.
-
-#### A. If using the Gemini Developer API:
-
-You need a Gemini API key to use the agent:
-
-```bash
-export GEMINI_API_KEY="YOUR_GEMINI_API_KEY"
+.env 파일이 없을 경우, 루트 폴더에 생성 후 
+```.env
+GEMINI_API_KEY="개인 키 입력" 
 ```
-
-Or to add this to your virtual environment:
-
-```bash
-echo 'export GEMINI_API_KEY="YOUR_GEMINI_API_KEY"' >> .venv/bin/activate
-# After editing, you'll need to deactivate and reactivate your virtual
-# environment if it's already active:
-deactivate
-source .venv/bin/activate
-```
-
-Replace `YOUR_GEMINI_API_KEY` with your actual key.
-
-#### B. If using the Vertex AI Client:
-
-You need to explicitly use Vertex AI, then provide project and location to use the agent:
-
-```bash
-export USE_VERTEXAI=true
-export VERTEXAI_PROJECT="YOUR_PROJECT_ID"
-export VERTEXAI_LOCATION="YOUR_LOCATION"
-```
-
-Or to add this to your virtual environment:
-
-```bash
-echo 'export USE_VERTEXAI=true' >> .venv/bin/activate
-echo 'export VERTEXAI_PROJECT="your-project-id"' >> .venv/bin/activate
-echo 'export VERTEXAI_LOCATION="your-location"' >> .venv/bin/activate
-# After editing, you'll need to deactivate and reactivate your virtual
-# environment if it's already active:
-deactivate
-source .venv/bin/activate
-```
-
-Replace `YOUR_PROJECT_ID` and `YOUR_LOCATION` with your actual project and location.
 
 ### 3. Running the Tool
 
@@ -85,36 +42,7 @@ The primary way to use the tool is via the `main.py` script.
 **General Command Structure:**
 
 ```bash
-python main.py --query "Go to Google and type 'Hello World' into the search bar"
-```
-
-**Available Environments:**
-
-You can specify a particular environment with the ```--env <environment>``` flag.  Available options:
-
-- `playwright`: Runs the browser locally using Playwright.
-- `browserbase`: Connects to a Browserbase instance.
-
-**Local Playwright**
-
-Runs the agent using a Chrome browser instance controlled locally by Playwright.
-
-```bash
-python main.py --query="Go to Google and type 'Hello World' into the search bar" --env="playwright"
-```
-
-You can also specify an initial URL for the Playwright environment:
-
-```bash
-python main.py --query="Go to Google and type 'Hello World' into the search bar" --env="playwright" --initial_url="https://www.google.com/search?q=latest+AI+news"
-```
-
-**Browserbase**
-
-Runs the agent using Browserbase as the browser backend. Ensure the proper Browserbase environment variables are set:`BROWSERBASE_API_KEY` and `BROWSERBASE_PROJECT_ID`.
-
-```bash
-python main.py --query="Go to Google and type 'Hello World' into the search bar" --env="browserbase"
+**python main.py --query "Go to Google and type 'Hello World' into the search bar" --keep_browser_open**
 ```
 
 ## Agent CLI
@@ -135,5 +63,3 @@ The `main.py` script is the command-line interface (CLI) for running the browser
 | Variable | Description | Required |
 |-|-|-|
 | GEMINI_API_KEY | Your API key for the Gemini model. | Yes |
-| BROWSERBASE_API_KEY | Your API key for Browserbase. | Yes (when using the browserbase environment) |
-| BROWSERBASE_PROJECT_ID | Your Project ID for Browserbase. | Yes (when using the browserbase environment) |
