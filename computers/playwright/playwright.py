@@ -300,12 +300,25 @@ class PlaywrightComputer(Computer):
         return self.current_state()
 
     def current_state(self) -> EnvState:
-        self._page.wait_for_load_state()
+        self._page.wait_for_load_state("networkidle")
         # Give the page a moment to settle (fonts, late layout) before capturing.
         self._page.wait_for_timeout(2000)
-        screenshot_bytes = self._page.screenshot(
-            type="png", full_page=False, timeout=60000
-        )
+
+        last_error = None
+        screenshot_bytes = None
+        for attempt in range(2):
+            try:
+                screenshot_bytes = self._page.screenshot(
+                    type="png", full_page=False, timeout=60000
+                )
+                break
+            except playwright.sync_api.TimeoutError as exc:
+                last_error = exc
+                # Allow the page a bit more time and retry.
+                self._page.wait_for_timeout(3000)
+        if screenshot_bytes is None:
+            raise last_error
+
         return EnvState(screenshot=screenshot_bytes, url=self._page.url)
 
     def screen_size(self) -> tuple[int, int]:
