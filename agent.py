@@ -115,6 +115,20 @@ class BrowserAgent:
             ],
         )
 
+    def add_user_instruction(self, instruction: str) -> None:
+        """Append a new user instruction so the agent can continue the session."""
+        instruction = instruction.strip()
+        if not instruction:
+            return
+        self._query = instruction
+        self._contents.append(
+            Content(
+                role="user",
+                parts=[Part(text=instruction)],
+            )
+        )
+        self.final_reasoning = None
+
     def handle_action(self, action: types.FunctionCall) -> FunctionResponseT:
         """Handles the action and returns the environment state."""
         if action.name == "open_web_browser":
