@@ -39,10 +39,10 @@ GEMINI_API_KEY="개인 키 입력"
 
 The primary way to use the tool is via the `main.py` script.
 
-**General Command Structure:**
+**General Command Structure:(중요! 실행할 때 입력하시면 됩니다.)**
 
 ```bash
-**python main.py --query "Go to Google and type 'Hello World' into the search bar" --keep_browser_open**
+python main.py --query "Go to Google and type 'Hello World' into the search bar" --keep_browser_open
 ```
 
 ## Agent CLI
