@@ -102,29 +102,30 @@ def main() -> int:
         raise ValueError("Unknown environment: ", args.env)
 
     with env as browser_computer:
-        current_query = args.query
-        while current_query:
-            agent = BrowserAgent(
-                browser_computer=browser_computer,
-                query=current_query,
-                model_name=args.model,
-            )
+        agent = BrowserAgent(
+            browser_computer=browser_computer,
+            query=args.query,
+            model_name=args.model,
+        )
+
+        while True:
             agent.agent_loop()
 
             if not args.interactive:
                 break
 
             try:
-                next_query = input(
-                    "Enter another query for the agent (leave blank to finish): "
+                next_instruction = input(
+                    "Enter the next instruction for the agent "
+                    "(type 'exit' to finish): "
                 ).strip()
             except EOFError:
                 break
 
-            if not next_query:
+            if not next_instruction or next_instruction.lower() in {"exit", "quit"}:
                 break
 
-            current_query = next_query
+            agent.add_user_instruction(next_instruction)
 
         if args.keep_browser_open:
             print("Browser session paused. Press Enter to close and exit.")
